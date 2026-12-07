@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/victorbrayner/linktwig/site.config.schema.json",
+  "title": "Configuração do Linktwig",
+  "description": "Todos os dados da página de links. Edite este arquivo e rode `npm run dev` para ver o resultado.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "seo", "theme", "links"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "lang": {
+      "description": "Idioma da página (atributo lang do HTML).",
+      "type": "string",
+      "default": "pt-BR",
+      "examples": ["pt-BR", "en", "es"]
+    },
+    "siteUrl": {
+      "description": "Endereço público do site, usado para a imagem de prévia em redes sociais. Opcional no Netlify, que informa a URL automaticamente durante o build. Preencha se usar domínio próprio ou outra hospedagem.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "examples": ["https://links.seudominio.com"]
+    },
+    "profile": {
+      "description": "Cabeçalho da página.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "bio", "image"],
+      "properties": {
+        "name": {
+          "description": "Seu nome. Também vira o autor da página.",
+          "type": "string",
+          "minLength": 1
+        },
+        "bio": {
+          "description": "Uma linha abaixo do nome.",
+          "type": "string"
+        },
+        "image": {
+          "description": "Caminho da foto, relativo à raiz do projeto. Use uma imagem quadrada de pelo menos 240×240.",
+          "type": "string",
+          "pattern": "^assets/",
+          "default": "assets/profile.jpg"
+        },
+        "imageAlt": {
+          "description": "Descrição da foto para leitores de tela. Padrão: \"Foto de <nome>\".",
+          "type": "string"
+        }
+      }
+    },
+    "seo": {
+      "description": "Título da aba, descrição em buscadores e prévia em redes sociais.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "description"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "shareImage": {
+          "description": "Imagem da prévia em redes sociais, relativa à raiz do projeto. Padrão: a foto do perfil.",
+          "type": "string",
+          "pattern": "^assets/"
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accent"],
+      "properties": {
+        "accent": {
+          "description": "Cor de destaque, em hexadecimal. O card de destaque, a cobrinha e o efeito do mouse derivam dela.",
+          "$ref": "#/$defs/hexColor",
+          "default": "#f97316"
+        }
+      }
+    },
+    "strings": {
+      "description": "Textos fixos da interface, para páginas em outro idioma.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "newTab": {
+          "description": "Complemento do texto de acessibilidade dos links.",
+          "type": "string",
+          "default": "abre em nova aba"
+        },
+        "skipLink": {
+          "type": "string",
+          "default": "Pular para o conteúdo principal"
+        },
+        "linksLabel": {
+          "description": "Nome da lista de cards para leitores de tela.",
+          "type": "string",
+          "default": "Links e redes sociais"
+        }
+      }
+    },
+    "links": {
+      "description": "Os cards, na ordem em que aparecem. A grade se reorganiza sozinha para não deixar buracos.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/link" }
+    }
+  },
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "url", "icon"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subtitle": {
+          "description": "Texto menor abaixo do título (usuário, domínio, descrição curta).",
+          "type": "string"
+        },
+        "url": {
+          "description": "Endereço do link (https://, mailto: ou tel:).",
+          "type": "string",
+          "pattern": "^(https?://|mailto:|tel:)"
+        },
+        "icon": {
+          "description": "Nome de um arquivo da pasta icons/, sem o .svg.",
+          "type": "string",
+          "examples": [
+            "briefcase",
+            "calendar",
+            "file",
+            "github",
+            "instagram",
+            "linkedin",
+            "medium",
+            "whatsapp",
+            "x",
+            "youtube"
+          ]
+        },
+        "size": {
+          "description": "Tamanho do card em colunas × linhas. No celular, 2x2 vira 2x1.",
+          "enum": ["1x1", "2x1", "2x2"],
+          "default": "1x1"
+        },
+        "brand": {
+          "description": "Cor do ícone: hexadecimal, \"accent\" (cor de destaque), \"mono\" (preto ou branco conforme o tema) ou \"instagram\" (gradiente).",
+          "anyOf": [{ "$ref": "#/$defs/hexColor" }, { "enum": ["accent", "mono", "instagram"] }],
+          "default": "accent"
+        },
+        "cta": {
+          "description": "Texto de um botão no canto do card (ex.: \"Agendar\"). Sem ele, aparece uma seta.",
+          "type": "string"
+        },
+        "featured": {
+          "description": "Card de destaque, preenchido com a cor de destaque. Combina melhor com size 2x2.",
+          "type": "boolean",
+          "default": false
+        },
+        "ariaLabel": {
+          "description": "Texto para leitores de tela, se o título sozinho não descrever bem o link. O complemento \"abre em nova aba\" é adicionado automaticamente.",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

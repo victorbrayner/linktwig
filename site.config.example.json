@@ -1,0 +1,75 @@
+{
+  "$schema": "./site.config.schema.json",
+  "lang": "pt-BR",
+  "profile": {
+    "name": "Ana Souza",
+    "bio": "Designer de Produto • Ilustradora",
+    "image": "assets/example-avatar.jpg",
+    "imageAlt": "Foto de Ana Souza"
+  },
+  "seo": {
+    "title": "Ana Souza - Links",
+    "description": "Portfólio, redes sociais e contato de Ana Souza, designer de produto.",
+    "keywords": ["design", "ux", "ilustração", "portfólio"]
+  },
+  "theme": {
+    "accent": "#8b5cf6"
+  },
+  "links": [
+    {
+      "title": "Portfólio",
+      "subtitle": "Projetos de produto e ilustração, de 2019 até hoje.",
+      "url": "https://example.com",
+      "icon": "briefcase",
+      "size": "2x2",
+      "featured": true,
+      "cta": "Ver projetos"
+    },
+    {
+      "title": "Fale comigo",
+      "subtitle": "WhatsApp · resposta em até 1 dia",
+      "url": "https://wa.me/5500000000000",
+      "icon": "whatsapp",
+      "size": "2x1",
+      "brand": "#25d366",
+      "cta": "Conversar",
+      "ariaLabel": "Conversar pelo WhatsApp"
+    },
+    {
+      "title": "Agenda",
+      "subtitle": "Marque uma conversa de 30 min",
+      "url": "https://example.com/agenda",
+      "icon": "calendar",
+      "size": "2x1",
+      "brand": "accent"
+    },
+    {
+      "title": "Instagram",
+      "subtitle": "@anasouza",
+      "url": "https://www.instagram.com/",
+      "icon": "instagram",
+      "brand": "instagram"
+    },
+    {
+      "title": "LinkedIn",
+      "subtitle": "in/anasouza",
+      "url": "https://www.linkedin.com/",
+      "icon": "linkedin",
+      "brand": "#0a66c2"
+    },
+    {
+      "title": "GitHub",
+      "subtitle": "@anasouza",
+      "url": "https://github.com/",
+      "icon": "github",
+      "brand": "mono"
+    },
+    {
+      "title": "Currículo",
+      "subtitle": "PDF",
+      "url": "https://example.com/curriculo.pdf",
+      "icon": "file",
+      "brand": "#4285f4"
+    }
+  ]
+}
