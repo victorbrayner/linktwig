@@ -15,6 +15,10 @@
   "theme": {
     "accent": "#8b5cf6"
   },
+  "background": {
+    "snake": true,
+    "cursor": true
+  },
   "links": [
     {
       "title": "Portfólio",

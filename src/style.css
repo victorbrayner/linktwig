@@ -302,6 +302,11 @@ body {
   opacity: 1;
 }
 
+/* "background.cursor": false no site.config.json desliga o brilho que segue o mouse */
+[data-cursor="off"] .tile::before {
+  display: none;
+}
+
 .tile:active {
   transform: translateY(-1px) scale(0.985);
 }

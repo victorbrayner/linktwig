@@ -12,7 +12,7 @@ Uma página de links de perfil ("link-in-bio") moderna, interativa e acessível,
 ## ✨ Funcionalidades
 
 - **🍱 Cards em Bento Grid:** cards de tamanhos variados (1x1, 2x1 e 2x2), com ícone na cor de cada marca, brilho que segue o cursor e layout em duas colunas no desktop (perfil fixo à esquerda).
-- **🐍 Cobrinha no Fundo:** uma cobrinha percorre a grade de pontos caçando comida e cresce a cada mordida. Clique no fundo para colocar comida onde quiser.
+- **🐍 Cobrinha no Fundo:** uma cobrinha percorre a grade de pontos caçando comida e cresce a cada mordida. Clique no fundo para colocar comida onde quiser. Pode ser desligada na configuração.
 - **🖱️ Grade Reativa ao Cursor:** os pontos do fundo acendem e crescem ao redor do mouse.
 - **🎨 Uma cor, um tema inteiro:** escolha a cor de destaque, e o card principal, a cobrinha e o efeito do mouse se ajustam a ela.
 - **🌗 Tema Claro e Escuro:** segue a preferência do sistema.
@@ -85,21 +85,23 @@ No VS Code, o `site.config.json` tem autocompletar e mostra erros enquanto você
 
 Tudo fica no `site.config.json`. O `site.config.example.json` tem um exemplo completo.
 
-| Campo              | O que é                                                                       |
-| ------------------ | ----------------------------------------------------------------------------- |
-| `lang`             | Idioma da página (padrão: `pt-BR`)                                            |
-| `siteUrl`          | Endereço do site. Opcional no Netlify; obrigatório em outras hospedagens      |
-| `profile.name`     | Seu nome                                                                      |
-| `profile.bio`      | Uma linha abaixo do nome                                                      |
-| `profile.image`    | Caminho da foto, como `assets/minha-foto.jpg`                                 |
-| `profile.imageAlt` | Descrição da foto para leitores de tela (padrão: "Foto de _nome_")            |
-| `seo.title`        | Título da aba e da prévia em redes sociais                                    |
-| `seo.description`  | Descrição em buscadores e na prévia                                           |
-| `seo.keywords`     | Lista de palavras-chave                                                       |
-| `seo.shareImage`   | Imagem da prévia em redes sociais (padrão: a foto do perfil)                  |
-| `theme.accent`     | Cor de destaque, em hexadecimal, como `#f97316`                               |
-| `strings`          | Textos fixos da interface (`newTab`, `skipLink`, `linksLabel`), para traduzir |
-| `links`            | Os cards, na ordem em que aparecem                                            |
+| Campo               | O que é                                                                                    |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| `lang`              | Idioma da página (padrão: `pt-BR`)                                                         |
+| `siteUrl`           | Endereço do site. Opcional no Netlify; obrigatório em outras hospedagens                   |
+| `profile.name`      | Seu nome                                                                                   |
+| `profile.bio`       | Uma linha abaixo do nome                                                                   |
+| `profile.image`     | Caminho da foto, como `assets/minha-foto.jpg`                                              |
+| `profile.imageAlt`  | Descrição da foto para leitores de tela (padrão: "Foto de _nome_")                         |
+| `seo.title`         | Título da aba e da prévia em redes sociais                                                 |
+| `seo.description`   | Descrição em buscadores e na prévia                                                        |
+| `seo.keywords`      | Lista de palavras-chave                                                                    |
+| `seo.shareImage`    | Imagem da prévia em redes sociais (padrão: a foto do perfil)                               |
+| `theme.accent`      | Cor de destaque, em hexadecimal, como `#f97316`                                            |
+| `background.snake`  | `false` desliga a cobrinha (padrão: `true`)                                                |
+| `background.cursor` | `false` desliga os pontos que acendem perto do mouse e o brilho nos cards (padrão: `true`) |
+| `strings`           | Textos fixos da interface (`newTab`, `skipLink`, `linksLabel`), para traduzir              |
+| `links`             | Os cards, na ordem em que aparecem                                                         |
 
 ### Cards
 

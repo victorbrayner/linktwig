@@ -87,6 +87,23 @@
         }
       }
     },
+    "background": {
+      "description": "Efeitos do fundo animado. A grade de pontos aparece sempre.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "snake": {
+          "description": "Cobrinha que anda pela grade (clicar no fundo coloca comida).",
+          "type": "boolean",
+          "default": true
+        },
+        "cursor": {
+          "description": "Pontos que acendem perto do mouse e brilho que segue o mouse dentro dos cards.",
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
     "strings": {
       "description": "Textos fixos da interface, para páginas em outro idioma.",
       "type": "object",

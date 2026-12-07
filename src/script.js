@@ -1,6 +1,7 @@
 // Fundo interativo: grade de pontos que acende perto do cursor
 // e uma cobrinha que anda sozinha pela grade, caçando comida.
 // Clicar no fundo coloca comida onde você clicou.
+// A cobrinha e o efeito do cursor podem ser desligados em site.config.json.
 ;(() => {
   const canvas = document.getElementById("bg")
   if (!canvas || !canvas.getContext) return
@@ -9,6 +10,11 @@
   const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
   const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)")
   const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)")
+
+  // Ligados/desligados por "background" no site.config.json (atributos data-* no <html>)
+  const settings = document.documentElement.dataset
+  const SNAKE_ENABLED = settings.snake !== "off"
+  const CURSOR_ENABLED = settings.cursor !== "off"
 
   const GAP = 24 // distância entre pontos da grade (px)
   const SPOT_RADIUS = 170 // raio do efeito do cursor (px)
@@ -390,7 +396,7 @@
   // ---------- eventos ----------
 
   function applyMotionPreference() {
-    snake = reduceMotionQuery.matches ? null : snake || createSnake()
+    snake = !SNAKE_ENABLED || reduceMotionQuery.matches ? null : snake || createSnake()
     effects = []
     requestFrame()
   }
@@ -398,7 +404,7 @@
   window.addEventListener(
     "pointermove",
     (e) => {
-      if (e.pointerType !== "mouse" || !finePointerQuery.matches) return
+      if (!CURSOR_ENABLED || e.pointerType !== "mouse" || !finePointerQuery.matches) return
       pointer.tx = e.clientX
       pointer.ty = e.clientY
       if (!pointer.seen) {

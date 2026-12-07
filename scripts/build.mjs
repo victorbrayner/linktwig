@@ -28,7 +28,8 @@ const BRAND_KEYWORDS = ["accent", "mono", "instagram"]
 const URL_PATTERN = /^(https?:\/\/|mailto:|tel:)/
 
 const KEYS = {
-  root: ["$schema", "lang", "siteUrl", "profile", "seo", "theme", "strings", "links"],
+  root: ["$schema", "lang", "siteUrl", "profile", "seo", "theme", "background", "strings", "links"],
+  background: ["snake", "cursor"],
   profile: ["name", "bio", "image", "imageAlt"],
   seo: ["title", "description", "keywords", "shareImage"],
   theme: ["accent"],
@@ -53,6 +54,8 @@ export async function loadConfig(configPath) {
   } catch {
     throw new BuildError([`Não foi possível ler ${path.relative(ROOT, file)}.`])
   }
+  // alguns editores do Windows salvam com BOM, que o JSON.parse não aceita
+  text = text.replace(/^\uFEFF/, "")
   try {
     return { config: JSON.parse(text), file, notes }
   } catch (err) {
@@ -119,6 +122,19 @@ export async function validate(config) {
     unknownKeys(t, KEYS.theme, "theme", errors)
     if (!HEX.test(t.accent ?? ""))
       errors.push(`"theme.accent" precisa ser uma cor hexadecimal, como "#f97316".`)
+  }
+
+  if (config.background !== undefined) {
+    if (!isObject(config.background)) errors.push(`"background" precisa ser um objeto.`)
+    else {
+      unknownKeys(config.background, KEYS.background, "background", errors)
+      for (const key of KEYS.background) {
+        const value = config.background[key]
+        if (value !== undefined && typeof value !== "boolean") {
+          errors.push(`"background.${key}" precisa ser true ou false.`)
+        }
+      }
+    }
   }
 
   if (config.strings !== undefined) {
@@ -378,6 +394,8 @@ export async function build({ configPath, checkOnly = false, log = console } = {
     {
       lang: config.lang ?? "pt-BR",
       themeStyle,
+      snake: config.background?.snake === false ? "off" : "on",
+      cursor: config.background?.cursor === false ? "off" : "on",
       title: seo.title,
       description: seo.description,
       keywords: (seo.keywords ?? []).join(", "),
