@@ -155,27 +155,6 @@ body {
   line-height: 1.5;
 }
 
-.profile-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 20px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--chip);
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.profile-hint::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.2);
-}
-
 @media (min-width: 1080px) {
   .page {
     grid-template-columns: 300px minmax(0, 1fr);
@@ -230,9 +209,16 @@ body {
   grid-column: span 2;
 }
 
+/* Em 2 colunas (celular) o destaque ocupa só uma linha, para que o card
+   do grupo de vagas também apareça na primeira tela */
 .t-2x2 {
   grid-column: span 2;
-  grid-row: span 2;
+}
+
+@container (min-width: 600px) {
+  .t-2x2 {
+    grid-row: span 2;
+  }
 }
 
 /* ---------- Tile ---------- */
@@ -455,6 +441,47 @@ body {
   }
 }
 
+@container (max-width: 599px) {
+  .tile-featured .tile-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .tile-featured .tile-title {
+    font-size: 20px;
+  }
+
+  .tile-featured .tile-sub {
+    font-size: 13px;
+  }
+}
+
+/* Telas bem estreitas: tira o ícone do destaque para o texto caber */
+@container (max-width: 340px) {
+  .tile-featured .tile-icon {
+    display: none;
+  }
+}
+
+/* Perfil mais compacto no celular */
+@media (max-width: 599px) {
+  .page {
+    padding-top: calc(32px + env(safe-area-inset-top, 0px));
+    gap: 28px;
+  }
+
+  .profile-image {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 16px;
+  }
+
+  .profile-name {
+    font-size: 28px;
+  }
+}
+
 /* ---------- Animações ---------- */
 
 @keyframes rise {
@@ -480,10 +507,6 @@ body {
   .tile:focus-visible {
     transform: none;
   }
-
-  .profile-hint {
-    display: none;
-  }
 }
 
 @media (prefers-contrast: more) {
@@ -494,8 +517,7 @@ body {
 }
 
 @media print {
-  .bg-canvas,
-  .profile-hint {
+  .bg-canvas {
     display: none;
   }
 
