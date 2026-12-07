@@ -1,0 +1,10 @@
+# Força LF em todos os arquivos de texto, inclusive no Windows
+# (o Prettier está configurado com endOfLine: "lf")
+* text=auto eol=lf
+
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.woff2 binary

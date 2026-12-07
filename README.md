@@ -20,7 +20,7 @@ O foco principal foi criar uma interface que não seja apenas bonita, mas també
 - **♿ Acessibilidade em Primeiro Lugar:**
   - **Suporte a `prefers-reduced-motion`:** A cobrinha e as animações são desativadas se o usuário preferir.
   - **Navegação por Teclado:** Totalmente navegável usando as teclas Tab e Enter/Espaço.
-  - **Leitores de Tela:** Uso correto de atributos ARIA (`role`, `aria-label`, `aria-hidden`) e um anúncio sonoro quando a página é carregada.
+  - **Leitores de Tela:** Cada card tem um `aria-label` descritivo, e os ícones e o fundo animado ficam ocultos para tecnologias assistivas (`aria-hidden`).
   - **Link "Pular para o Conteúdo":** Facilita a navegação para usuários de teclado.
 - **📱 Totalmente Responsivo:** O layout se adapta perfeitamente a dispositivos móveis, tablets e desktops.
 - **⚙️ Leve e Rápido:** Construído sem frameworks ou dependências, apenas HTML, CSS e JavaScript puros.
@@ -74,7 +74,9 @@ Basta abrir o arquivo `index.html` diretamente no seu navegador para ver sua pá
 
 ### 📜 Licença
 
-Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+O código deste projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+
+A licença não cobre o conteúdo pessoal: a foto (`assets/profile.jpg`), o nome, os textos e os links de Victor Brayner. Ao criar a sua página a partir deste projeto, substitua esse conteúdo pelo seu.
 
 ---
 
