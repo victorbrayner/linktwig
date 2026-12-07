@@ -1,0 +1,105 @@
+{
+  "$schema": "./site.config.schema.json",
+  "lang": "pt-BR",
+  "profile": {
+    "name": "Victor Brayner",
+    "bio": "Professor • Software Engineer",
+    "image": "assets/profile.jpg",
+    "imageAlt": "Foto de perfil profissional de Victor Brayner"
+  },
+  "seo": {
+    "title": "Victor Brayner - Links",
+    "description": "Links e contatos profissionais - Victor Brayner - Desenvolvedor, Creator e Mentor",
+    "keywords": ["desenvolvedor", "programação", "mentoria", "tecnologia", "cursos"]
+  },
+  "theme": {
+    "accent": "#f97316"
+  },
+  "links": [
+    {
+      "title": "Mentoria gratuita",
+      "subtitle": "Uma conversa sobre carreira em TI, direto na agenda.",
+      "url": "https://calendly.com/victorbrayner/carreira-em-ti",
+      "icon": "calendar",
+      "size": "2x2",
+      "featured": true,
+      "cta": "Agendar",
+      "ariaLabel": "Agendar mentoria gratuita"
+    },
+    {
+      "title": "Grupo de Vagas em TI",
+      "subtitle": "Recife e remoto · WhatsApp",
+      "url": "https://chat.whatsapp.com/JMweCDl4P3y8eXnoVePSB0",
+      "icon": "whatsapp",
+      "size": "2x1",
+      "brand": "#25d366",
+      "cta": "Entrar",
+      "ariaLabel": "Grupo de Vagas em TI [Recife e Remoto]"
+    },
+    {
+      "title": "Jornada de Dev",
+      "subtitle": "Publicação no Medium",
+      "url": "https://medium.com/jornada-de-dev",
+      "icon": "medium",
+      "size": "2x1",
+      "brand": "mono"
+    },
+    {
+      "title": "Portfólio",
+      "subtitle": "victor.brayner.dev",
+      "url": "https://victor.brayner.dev",
+      "icon": "briefcase",
+      "size": "2x1",
+      "brand": "accent",
+      "ariaLabel": "Visualizar portfólio completo"
+    },
+    {
+      "title": "GitHub",
+      "subtitle": "@victorbrayner",
+      "url": "https://github.com/victorbrayner",
+      "icon": "github",
+      "brand": "mono",
+      "ariaLabel": "Ver perfil no GitHub"
+    },
+    {
+      "title": "LinkedIn",
+      "subtitle": "in/victorbrayner",
+      "url": "https://www.linkedin.com/in/victorbrayner/",
+      "icon": "linkedin",
+      "brand": "#0a66c2",
+      "ariaLabel": "Conectar no LinkedIn"
+    },
+    {
+      "title": "YouTube",
+      "subtitle": "@JornadaDeDev",
+      "url": "https://www.youtube.com/@JornadaDeDev",
+      "icon": "youtube",
+      "brand": "#ff0033",
+      "ariaLabel": "Inscrever-se no canal do YouTube"
+    },
+    {
+      "title": "Instagram",
+      "subtitle": "@victorbrynr",
+      "url": "https://www.instagram.com/victorbrynr/",
+      "icon": "instagram",
+      "brand": "instagram",
+      "ariaLabel": "Seguir no Instagram"
+    },
+    {
+      "title": "X",
+      "subtitle": "@vitcro",
+      "url": "https://x.com/vitcro",
+      "icon": "x",
+      "brand": "mono",
+      "ariaLabel": "Seguir no X (Twitter)"
+    },
+    {
+      "title": "Currículo",
+      "subtitle": "Google Docs",
+      "url": "https://docs.google.com/document/d/1WDltt28HYucnmgMoROIKAAO1WfWlWE3W/edit?usp=sharing&ouid=102182329436425137931&rtpof=true&sd=true",
+      "icon": "file",
+      "brand": "#4285f4",
+      "ariaLabel": "Visualizar currículo completo"
+    }
+  ]
+}

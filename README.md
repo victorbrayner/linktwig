@@ -23,7 +23,7 @@ O foco principal foi criar uma interface que não seja apenas bonita, mas també
   - **Leitores de Tela:** Cada card tem um `aria-label` descritivo, e os ícones e o fundo animado ficam ocultos para tecnologias assistivas (`aria-hidden`).
   - **Link "Pular para o Conteúdo":** Facilita a navegação para usuários de teclado.
 - **📱 Totalmente Responsivo:** O layout se adapta perfeitamente a dispositivos móveis, tablets e desktops.
-- **⚙️ Leve e Rápido:** Construído sem frameworks ou dependências, apenas HTML, CSS e JavaScript puros.
+- **⚙️ Leve e Rápido:** Construído sem frameworks, apenas HTML, CSS e JavaScript puros. O gerador da página também não tem dependências.
 
 ### 🛠️ Construído Com
 
@@ -35,40 +35,46 @@ O foco principal foi criar uma interface que não seja apenas bonita, mas també
 
 ## 🚀 Como Usar
 
-É muito simples configurar sua própria página de links com o Linktwig.
-
-**1. Clone o repositório:**
+Todos os dados da página ficam em um único arquivo, `site.config.json`. Um script gera a página final na pasta `dist/`. Precisa de Node 20 ou mais recente.
 
 ```bash
 git clone https://github.com/victorbrayner/linktwig.git
-```
-
-**2. Navegue até o diretório do projeto:**
-
-```bash
 cd linktwig
+npm install
+npm run dev   # abre em http://localhost:5173 e recarrega a cada mudança
 ```
 
-**3. Personalize o conteúdo:**
+**Para usar com os seus dados:** copie `site.config.example.json` para `site.config.json`, edite e troque a foto em `assets/`. No VS Code, o arquivo tem autocompletar e mostra erros enquanto você digita.
 
-Abra o arquivo `index.html` e edite as seguintes seções:
+**O que dá para configurar:**
 
-- **Informações do Perfil:**
-  - Altere a `src` da tag `<img>` com a classe `profile-image` para a sua foto.
-  - Modifique o texto dentro de `h1.profile-name` para o seu nome.
-  - Atualize o `p.profile-bio` com sua biografia ou título.
-- **Cards (links e redes sociais):**
-  - Edite os elementos `a.tile` dentro da `nav.bento`.
-  - Mude o `href`, o `.tile-title`, o `.tile-sub` e o `aria-label` (descrição acessível).
-  - O tamanho do card vem da classe: sem classe extra é 1x1, `t-2x1` ocupa duas colunas e `t-2x2` ocupa duas colunas e duas linhas.
-  - A cor do ícone vem da variável `--brand` no `style` do card. A ordem da animação de entrada vem de `--i`.
-  - Você pode trocar o ícone substituindo o SVG dentro de `.tile-icon` (os ícones atuais vêm do Font Awesome Free, licença CC BY 4.0).
-  - Mantenha `target="_blank"` e `rel="noopener noreferrer"` nos links que abrem em nova aba.
-- **Fundo:** as cores ficam nas variáveis `--dot-rgb`, `--dot-alpha` e `--accent-rgb` do `style.css`. O espaçamento da grade, o raio do efeito do cursor e a velocidade da cobrinha ficam no topo do `script.js`.
+- `profile`: nome, bio e foto.
+- `seo`: título da aba, descrição e imagem de prévia em redes sociais.
+- `theme.accent`: a cor de destaque. O card de destaque, a cobrinha e o efeito do mouse derivam dela.
+- `links`: os cards, na ordem em que aparecem. Cada um tem `title`, `url` e `icon`, e opcionalmente:
+  - `subtitle`: texto menor abaixo do título;
+  - `size`: `1x1` (padrão), `2x1` ou `2x2` (no celular, o `2x2` vira `2x1`);
+  - `brand`: cor do ícone em hexadecimal, `accent`, `mono` ou `instagram`;
+  - `cta`: texto de um botão no canto do card (sem ele, aparece uma seta);
+  - `featured`: card de destaque, preenchido com a cor de destaque;
+  - `ariaLabel`: descrição para leitores de tela, se o título não bastar.
+- `strings`: textos fixos da interface, para páginas em outro idioma.
 
-**4. Abra no navegador:**
+**Ícones:** cada nome em `icon` corresponde a um arquivo de `icons/`. Para usar um ícone novo, salve o SVG lá (com `fill="currentColor"`) e use o nome do arquivo sem o `.svg`. Os ícones atuais vêm do Font Awesome Free (licença CC BY 4.0).
 
-Basta abrir o arquivo `index.html` diretamente no seu navegador para ver sua página de links em ação!
+**Comandos:**
+
+| Comando          | O que faz                                             |
+| ---------------- | ----------------------------------------------------- |
+| `npm run dev`    | Servidor local com recarga automática                 |
+| `npm run build`  | Gera a pasta `dist/`                                  |
+| `npm run check`  | Só valida o `site.config.json`, com mensagens de erro |
+| `npm run lint`   | ESLint                                                |
+| `npm run format` | Prettier                                              |
+
+**Publicação:** o `netlify.toml` já configura o Netlify para rodar `npm run build` e publicar `dist/`. A imagem de prévia usa a URL do site informada pelo Netlify. Em outra hospedagem, preencha `siteUrl` na configuração.
+
+**Visual e animação:** as cores dos temas claro e escuro ficam em `src/style.css`. O espaçamento da grade, o raio do efeito do cursor e a velocidade da cobrinha ficam no topo de `src/script.js`.
 
 ---
 

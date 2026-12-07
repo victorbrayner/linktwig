@@ -4,7 +4,13 @@
   "private": true,
   "type": "module",
   "description": "Página de links de perfil (link-in-bio) em HTML, CSS e JavaScript puros",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

@@ -3,11 +3,11 @@ import globals from "globals"
 
 export default [
   {
-    ignores: ["node_modules/**"],
+    ignores: ["node_modules/**", "dist/**", ".lighthouseci/**"],
   },
   js.configs.recommended,
   {
-    files: ["script.js"],
+    files: ["src/script.js"],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: "script",
@@ -15,6 +15,14 @@ export default [
     },
     rules: {
       "no-unused-vars": ["error", { caughtErrors: "all" }],
+    },
+  },
+  {
+    files: ["scripts/**/*.mjs", "eslint.config.js"],
+    languageOptions: {
+      ecmaVersion: 2024,
+      sourceType: "module",
+      globals: globals.node,
     },
   },
 ]

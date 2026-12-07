@@ -25,7 +25,7 @@
   let offsetX = 0
   let offsetY = 0
   let gridLayer = null
-  let palette = { dot: "255, 255, 255", dotAlpha: 0.09, accent: "249, 115, 22", bg: "#0a0a0b" }
+  let palette = null // preenchida por readPalette() a partir do CSS
 
   const pointer = { x: 0, y: 0, tx: 0, ty: 0, strength: 0, target: 0, seen: false }
   const tiles = Array.from(document.querySelectorAll(".tile"))
@@ -51,14 +51,34 @@
     return Math.min(dc, cols - dc) + Math.min(dr, rows - dr)
   }
 
+  // Converte qualquer cor CSS (hex, color-mix(), oklab()...) em "r, g, b",
+  // pintando um pixel num canvas e lendo o resultado
+  const colorProbe = document.createElement("canvas").getContext("2d", { willReadFrequently: true })
+  function toRgb(cssColor) {
+    colorProbe.clearRect(0, 0, 1, 1)
+    colorProbe.fillStyle = "#000"
+    colorProbe.fillStyle = cssColor
+    colorProbe.fillRect(0, 0, 1, 1)
+    const [r, g, b] = colorProbe.getImageData(0, 0, 1, 1).data
+    return `${r}, ${g}, ${b}`
+  }
+
+  // As cores vêm todas do CSS (style.css), que é a única fonte do tema
   function readPalette() {
-    const style = getComputedStyle(document.documentElement)
-    palette = {
-      dot: style.getPropertyValue("--dot-rgb").trim() || palette.dot,
-      dotAlpha: parseFloat(style.getPropertyValue("--dot-alpha")) || palette.dotAlpha,
-      accent: style.getPropertyValue("--accent-rgb").trim() || palette.accent,
-      bg: style.getPropertyValue("--bg").trim() || palette.bg,
+    const probe = document.createElement("span")
+    probe.style.display = "none"
+    document.body.appendChild(probe)
+    const resolve = (name) => {
+      probe.style.color = `var(${name})`
+      return toRgb(getComputedStyle(probe).color)
     }
+    palette = {
+      dot: resolve("--dot"),
+      dotAlpha: parseFloat(getComputedStyle(probe).getPropertyValue("--dot-alpha")) || 0.1,
+      accent: resolve("--accent"),
+      bg: `rgb(${resolve("--bg")})`,
+    }
+    probe.remove()
   }
 
   // ---------- grade ----------

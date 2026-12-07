@@ -1,0 +1,7 @@
+# Estas configurações têm prioridade sobre as do painel do Netlify.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

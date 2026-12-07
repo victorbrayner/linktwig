@@ -8,7 +8,19 @@
 
 /* ---------- Tokens ---------- */
 
+/*
+  A cor de destaque vem de site.config.json (theme.accent). O build injeta
+  --accent-base e --featured-ink no <html>; os valores abaixo são o padrão.
+  Todas as outras cores de destaque derivam de --accent-base.
+*/
 :root {
+  --accent-base: #f97316;
+  --featured-ink: #fff;
+  /* tons do gradiente do card de destaque (fallback simples) */
+  --featured-1: color-mix(in oklab, var(--accent-base), black 22%);
+  --featured-2: color-mix(in oklab, var(--accent-base), black 38%);
+  --featured-3: color-mix(in oklab, var(--accent-base), black 48%);
+
   --bg: #0a0a0b;
   --text: #f4f4f5;
   --muted: #a1a1aa;
@@ -18,20 +30,29 @@
   --border-hover: rgba(255, 255, 255, 0.2);
   --chip: rgba(255, 255, 255, 0.08);
   --mono: #f4f4f5;
-  --accent: #f97316;
+  --accent: var(--accent-base);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
   --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.35);
 
-  /* Lidos pelo canvas do fundo (script.js) */
-  --dot-rgb: 255, 255, 255;
+  /* Lidos pelo canvas do fundo (script.js), junto com --accent e --bg */
+  --dot: #fff;
   --dot-alpha: 0.11;
-  --accent-rgb: 249, 115, 22;
 
   --radius: 24px;
   --gap: 12px;
   --pad: 18px;
 
   color-scheme: dark;
+}
+
+/* Onde há suporte, escurece em OKLCH mantendo a saturação (fica igual
+   às escalas 700/800/900 do Tailwind para o laranja padrão) */
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --featured-1: oklch(from var(--accent-base) calc(l - 0.15) calc(c * 0.93) calc(h - 9));
+    --featured-2: oklch(from var(--accent-base) calc(l - 0.235) calc(c * 0.77) calc(h - 10));
+    --featured-3: oklch(from var(--accent-base) calc(l - 0.3) calc(c * 0.66) calc(h - 9));
+  }
 }
 
 @media (prefers-color-scheme: light) {
@@ -45,13 +66,13 @@
     --border-hover: rgba(0, 0, 0, 0.18);
     --chip: rgba(0, 0, 0, 0.06);
     --mono: #18181b;
-    --accent: #ea580c;
+    /* um pouco mais escura para manter contraste no fundo claro */
+    --accent: color-mix(in oklab, var(--accent-base), black 10%);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
     --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.1);
 
-    --dot-rgb: 0, 0, 0;
+    --dot: #000;
     --dot-alpha: 0.13;
-    --accent-rgb: 234, 88, 12;
 
     color-scheme: light;
   }
@@ -261,7 +282,7 @@ body {
   z-index: -1;
   background: radial-gradient(
     280px circle at var(--mx) var(--my),
-    rgba(var(--accent-rgb), 0.14),
+    color-mix(in srgb, var(--accent) 14%, transparent),
     transparent 65%
   );
   opacity: 0;
@@ -373,30 +394,35 @@ body {
 
 .tile-cta-brand {
   background: var(--brand);
-  color: #052e16;
+  color: var(--brand-cta-ink, #fff);
 }
 
 .tile:hover .tile-cta {
   transform: scale(1.05);
 }
 
-/* Card de destaque (2x2) */
+/* Card de destaque: gradiente derivado da cor de destaque */
 .tile-featured {
-  background: linear-gradient(150deg, #c2410c 0%, #9a3412 55%, #7c2d12 100%);
-  border-color: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: linear-gradient(
+    150deg,
+    var(--featured-1) 0%,
+    var(--featured-2) 55%,
+    var(--featured-3) 100%
+  );
+  border-color: color-mix(in srgb, var(--featured-ink) 10%, transparent);
+  color: var(--featured-ink);
 }
 
 .tile-featured:hover,
 .tile-featured:focus-visible {
   background-color: transparent;
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: color-mix(in srgb, var(--featured-ink) 25%, transparent);
 }
 
 .tile-featured::before {
   background: radial-gradient(
     320px circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.16),
+    color-mix(in srgb, var(--featured-ink) 16%, transparent),
     transparent 65%
   );
 }
@@ -405,8 +431,8 @@ body {
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  background: color-mix(in srgb, var(--featured-ink) 16%, transparent);
+  color: var(--featured-ink);
 }
 
 .tile-featured .tile-icon svg {
@@ -422,13 +448,13 @@ body {
 
 .tile-featured .tile-sub {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.88);
+  color: color-mix(in srgb, var(--featured-ink) 88%, transparent);
   white-space: normal;
 }
 
 .tile-featured .tile-cta {
-  background: #fff;
-  color: #7c2d12;
+  background: var(--featured-ink);
+  color: var(--featured-3);
 }
 
 @container (max-width: 380px) {
